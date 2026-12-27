@@ -7,8 +7,12 @@ took all the blame.
 """
 LINE = "Dear Boss, I rang at 7:00 sharp. He hit snooze. I rang again. He hit snooze again. At some point this stopped being my fault and became a lifestyle choice. — Your Alarm Clock"
 
+
 def main():
-    print(LINE)
+    line = LINE.strip()
+    if not line or "\n" in line:
+        raise SystemExit("line must be a single non-empty line")
+    print(line)
 
 if __name__ == "__main__":
     main()
